@@ -119,35 +119,8 @@ const DEFAULT_TESTIMONIALS = [
     search: "entrega honda biz 125 ex 2026 0 km centro novo ma abril 2026",
   },
 ];
-const DEFAULT_INSTAGRAM_PHOTO_LINKS = [
-  "https://www.instagram.com/p/DXcaxP7kXZy/?img_index=1",
-  "https://www.instagram.com/p/DXaCD3kmA-I/?img_index=1",
-  "https://www.instagram.com/p/DXUbpB9Fj2h/?img_index=1",
-  "https://www.instagram.com/p/DXPt4DmmFZS/?img_index=1",
-  "https://www.instagram.com/p/DXPpEYsGAjq/?img_index=1",
-  "https://www.instagram.com/p/DXNVm_vmFTm/?img_index=1",
-  "https://www.instagram.com/p/DXKrX5CGOo7/?img_index=1",
-  "https://www.instagram.com/p/DXHQAniFmjv/?img_index=1",
-  "https://www.instagram.com/p/DW9Wc1HFoh6/?img_index=1",
-  "https://www.instagram.com/p/DWmJH0hFmPx/?img_index=1",
-  "https://www.instagram.com/p/DWSQYMtgIgY/",
-  "https://www.instagram.com/p/DWPboH8mCWj/?img_index=1",
-  "https://www.instagram.com/p/DWPPglQGLIT/?img_index=1",
-  "https://www.instagram.com/p/DUwDLwSD-uI/",
-];
-const DEFAULT_INSTAGRAM_VIDEO_LINKS = [
-  "https://www.instagram.com/reel/DUyN-hqkWkQ/",
-  "https://www.instagram.com/reel/DUwDHuXD1Lc/",
-  "https://www.instagram.com/reel/DRSi2mxj250/",
-  "https://www.instagram.com/reel/DQz8yfmDxhB/",
-  "https://www.instagram.com/reel/DQU66exEpOf/",
-  "https://www.instagram.com/reel/DP15Gsmj5ps/",
-  "https://www.instagram.com/reel/DPw4ggRkv6h/",
-  "https://www.instagram.com/reel/DOHXCpQj8Nw/",
-  "https://www.instagram.com/reel/DOHWyX_D0lW/",
-  "https://www.instagram.com/reel/CwvHf6uuH31/",
-  "https://www.instagram.com/reel/CwspzN5OML6/",
-];
+const DEFAULT_INSTAGRAM_PHOTO_LINKS = [];
+const DEFAULT_INSTAGRAM_VIDEO_LINKS = [];
 
 const statusMap = {
   disponivel: {
@@ -699,10 +672,10 @@ function createInstagramLinkCardMarkup(url, mediaType) {
 }
 
 function renderTestimonials() {
-  if (!deliveryVideoGrid || !deliveryPhotoGrid) return;
+  if (!deliveryVideoGrid) return;
 
   deliveryVideoGrid.querySelectorAll(".js-testimonial-card").forEach((item) => item.remove());
-  deliveryPhotoGrid.querySelectorAll(".js-testimonial-card").forEach((item) => item.remove());
+  deliveryPhotoGrid?.querySelectorAll(".js-testimonial-card").forEach((item) => item.remove());
 
   const testimonials = [...getAllTestimonials()].reverse();
   const localVideoCount = testimonials.filter((item) => sanitizeYoutubeUrl(item.video || "") || isValidVideoSource(item.video)).length;
@@ -727,7 +700,7 @@ function renderTestimonials() {
       deliveryVideoGrid.insertAdjacentHTML("beforeend", createTestimonialCardMarkup(item, "video"));
     }
 
-    if (normalizeTestimonialImages(item).length) {
+    if (deliveryPhotoGrid && normalizeTestimonialImages(item).length) {
       deliveryPhotoGrid.insertAdjacentHTML("beforeend", createTestimonialCardMarkup(item, "photo"));
     }
   });
@@ -737,6 +710,7 @@ function renderTestimonials() {
   });
 
   DEFAULT_INSTAGRAM_PHOTO_LINKS.forEach((url) => {
+    if (!deliveryPhotoGrid) return;
     deliveryPhotoGrid.insertAdjacentHTML("beforeend", createInstagramLinkCardMarkup(url, "photo"));
   });
 
@@ -744,17 +718,11 @@ function renderTestimonials() {
 }
 
 function applyStoredStatuses() {
-  const savedStatuses = getStoredStatuses();
-
   getCarCards().forEach((card) => {
-    const itemId = card.dataset.itemId;
-    if (!itemId) return;
-
-    const savedStatus = savedStatuses[itemId];
-    if (savedStatus) {
-      card.dataset.status = savedStatus;
-    }
+    card.dataset.status = "disponivel";
   });
+
+  saveStoredStatuses({});
 }
 
 function updateCardSearch(card, data) {
@@ -1788,6 +1756,12 @@ availabilityButtons.forEach((button) => {
 });
 
 if (searchInput) {
+  const unlockSearchField = () => {
+    searchInput.removeAttribute("readonly");
+  };
+
+  searchInput.addEventListener("focus", unlockSearchField, { once: true });
+  searchInput.addEventListener("pointerdown", unlockSearchField, { once: true });
   searchInput.addEventListener("input", applyFilters);
   searchInput.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
@@ -1985,6 +1959,23 @@ if (menuToggle && navList) {
 
   window.addEventListener("resize", () => {
     if (window.innerWidth > 760) {
+      navList.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    const clickedInsideMenu = navList.contains(event.target);
+    const clickedToggle = menuToggle.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedToggle) {
+      navList.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
       navList.classList.remove("is-open");
       menuToggle.setAttribute("aria-expanded", "false");
     }
