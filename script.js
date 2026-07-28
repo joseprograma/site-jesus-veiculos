@@ -111,7 +111,7 @@ const DEFAULT_TESTIMONIALS = [
     client: "Entrega realizada",
     vehicle: "Honda Biz 125 EX 2026 0 km",
     location: "Centro Novo - MA | Abril 2026",
-    text: "Encerrando a semana com mais uma entrega na Jesus Ve?culos, mostrando atendimento real, cliente feliz e ve?culo saindo pronto para rodar.",
+    text: "Encerrando a semana com mais uma entrega na Jesus Veículos, mostrando atendimento real, cliente satisfeito e veículo pronto para rodar.",
     images: [
       "assets/entregas/Encerrando a sexta-feira com chave de ouro na Jesus Veiculos! ðŸ¤©Honda-Biz 125 EX 2026 0 kmðŸš€Sr. .jpg",
     ],
@@ -335,7 +335,7 @@ function readFileAsDataURL(file) {
     const reader = new FileReader();
 
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("N?o foi poss?vel ler a imagem selecionada."));
+    reader.onerror = () => reject(new Error("Não foi possível ler a imagem selecionada."));
     reader.readAsDataURL(file);
   });
 }
@@ -551,7 +551,7 @@ function createVehicleCardMarkup(item) {
     .map((value) => `<span>${value}</span>`)
     .join("");
   const whatsappText = encodeURIComponent(
-    item.whatsappText || `Ol?! Vi no site o ${item.title} e quero mais detalhes.`
+    item.whatsappText || `Olá! Vi no site o ${item.title} e quero mais detalhes.`
   );
 
   return `
@@ -894,7 +894,7 @@ function applyEditableContent() {
 
     if (whatsappButton) {
       const whatsappText = encodeURIComponent(
-        data.whatsappText || `Ol?! Vi no site o ${data.title} e quero mais detalhes.`
+        data.whatsappText || `Olá! Vi no site o ${data.title} e quero mais detalhes.`
       );
       whatsappButton.href = `https://wa.me/5598984807966?text=${whatsappText}`;
       whatsappButton.dataset.hrefOriginal = whatsappButton.href;
@@ -1020,7 +1020,7 @@ function buildAdminList() {
     adminSummary.innerHTML = `
       <div class="admin-summary-card">
         <strong>Total no painel</strong>
-        <span>${total} ve?culo(s)</span>
+        <span>${total} veículo(s)</span>
       </div>
       <div class="admin-summary-card">
         <strong>Carros</strong>
@@ -1055,7 +1055,7 @@ function buildAdminList() {
 
     cards.forEach((card) => {
       const itemId = card.dataset.itemId;
-      const titleText = card.querySelector(".card-content h3")?.textContent?.trim() || "Ve?culo";
+      const titleText = card.querySelector(".card-content h3")?.textContent?.trim() || "Veículo";
       const type = card.dataset.type === "moto" ? "Moto" : "Carro";
       const category = card.dataset.category === "novo" ? "Novo" : "Seminovo";
       const selectId = `admin-status-${itemId}`;
@@ -1341,8 +1341,8 @@ function startEditingVehicle(itemId) {
   if (adminCreateMeta3Input) adminCreateMeta3Input.value = data.meta3;
   if (adminCreateWhatsappInput) adminCreateWhatsappInput.value = data.whatsappText;
   if (adminCreateSoldNoteInput) adminCreateSoldNoteInput.value = data.soldNote;
-  if (adminCreateHeading) adminCreateHeading.textContent = "Editar ve?culo";
-  if (adminCreateButton) adminCreateButton.textContent = "Salvar edi??o";
+  if (adminCreateHeading) adminCreateHeading.textContent = "Editar veículo";
+  if (adminCreateButton) adminCreateButton.textContent = "Salvar edição";
   adminEditState?.classList.remove("hidden");
   adminCancelEditButton?.classList.remove("hidden");
 }
@@ -1408,7 +1408,7 @@ function buildAdminTestimonialList() {
     wrapper.innerHTML = `
       <div>
         <strong>${item.client || "Cliente"}</strong>
-        <span class="admin-item-subtitle">${item.vehicle || "Ve?culo"} | ${item.kind === "depoimento" ? "Depoimento" : "Entrega"}</span>
+        <span class="admin-item-subtitle">${item.vehicle || "Veículo"} | ${item.kind === "depoimento" ? "Depoimento" : "Entrega"}</span>
         <span>${item.location || "Sem local informado"}</span>
       </div>
       <div>
@@ -1498,7 +1498,7 @@ function deleteTestimonial(itemId) {
   filterAdminTestimonialList();
 
   if (adminSaveFeedback) {
-    adminSaveFeedback.textContent = "Depoimento ou entrega exclu?do deste navegador.";
+    adminSaveFeedback.textContent = "Depoimento ou entrega excluído deste navegador.";
   }
 }
 
@@ -1531,7 +1531,7 @@ async function createAdminTestimonial() {
 
   if (!client || !vehicle || !text) {
     if (adminSaveFeedback) {
-      adminSaveFeedback.textContent = "Preencha nome do cliente, ve?culo e depoimento.";
+      adminSaveFeedback.textContent = "Preencha nome do cliente, veículo e depoimento.";
     }
     return;
   }
@@ -1622,7 +1622,7 @@ function updateCustomVehicle(itemId, payload) {
 function deleteVehicle(itemId) {
   if (!itemId) return;
   const card = document.querySelector(`.car-card[data-item-id="${itemId}"]`);
-  const titleText = card?.querySelector(".card-content h3")?.textContent?.trim() || "este ve?culo";
+  const titleText = card?.querySelector(".card-content h3")?.textContent?.trim() || "este veículo";
 
   if (!window.confirm(`Deseja excluir ${titleText} do site neste navegador?`)) {
     return;
@@ -1669,7 +1669,7 @@ function deleteVehicle(itemId) {
   filterAdminList();
 
   if (adminSaveFeedback) {
-    adminSaveFeedback.textContent = "Ve?culo exclu?do do site neste navegador.";
+    adminSaveFeedback.textContent = "Veículo excluído do site neste navegador.";
   }
 }
 
@@ -1721,7 +1721,7 @@ async function createAdminVehicle() {
 
   if (!title || !images.length) {
     if (adminSaveFeedback) {
-      adminSaveFeedback.textContent = "Preencha o t?tulo e adicione pelo menos uma foto ou caminho de imagem.";
+      adminSaveFeedback.textContent = "Preencha o título e adicione pelo menos uma foto ou caminho de imagem.";
     }
     return;
   }
@@ -1765,7 +1765,7 @@ async function createAdminVehicle() {
     scrollToVehicleCard(editingItemId);
 
     if (adminSaveFeedback) {
-      adminSaveFeedback.textContent = "Ve?culo atualizado no site neste navegador.";
+      adminSaveFeedback.textContent = "Veículo atualizado no site neste navegador.";
     }
     return;
   }
@@ -1791,7 +1791,7 @@ async function createAdminVehicle() {
   scrollToVehicleCard(newItemId);
 
   if (adminSaveFeedback) {
-    adminSaveFeedback.textContent = "Novo ve?culo adicionado ao site neste navegador.";
+    adminSaveFeedback.textContent = "Novo veículo adicionado ao site neste navegador.";
   }
 }
 
@@ -1891,7 +1891,7 @@ if (adminLoginButton) {
 
     if (typedUsername !== currentUsername || typedPassword !== currentPassword) {
       if (adminFeedback) {
-        adminFeedback.textContent = "Usu?rio ou senha incorretos. Tente novamente.";
+        adminFeedback.textContent = "Usuário ou senha incorretos. Tente novamente.";
       }
       return;
     }
@@ -2006,7 +2006,7 @@ if (adminLogoutButton) {
     if (adminUsernameInput) adminUsernameInput.value = "";
     if (adminPasswordInput) adminPasswordInput.value = "";
     if (adminSaveFeedback) adminSaveFeedback.textContent = "";
-    if (adminFeedback) adminFeedback.textContent = "Sess?o encerrada.";
+    if (adminFeedback) adminFeedback.textContent = "Sessão encerrada.";
   });
 }
 
@@ -2083,12 +2083,12 @@ if (leadForm && feedback) {
     const mensagem = (formData.get("mensagem") || "").toString().trim();
 
     const texto =
-      `Ol?! Vim pelo site da Jesus Ve?culos.%0A%0A` +
+      `Olá! Vim pelo site da Jesus Veículos.%0A%0A` +
       `*Nome:* ${nome}%0A` +
       `*Telefone:* ${telefone}%0A` +
       `*Interesse:* ${interesse}%0A` +
-      `*Mensagem:* ${mensagem || "N?o informada"}%0A%0A` +
-      `Quero mais informa??es sobre as op??es dispon?veis.`;
+      `*Mensagem:* ${mensagem || "Não informada"}%0A%0A` +
+      `Quero mais informações sobre as opções disponíveis.`;
 
     feedback.textContent = `${nome}, estamos abrindo seu atendimento no WhatsApp.`;
     window.open(`https://wa.me/5598984807966?text=${texto}`, "_blank");
@@ -2247,7 +2247,7 @@ document.addEventListener("click", (event) => {
 
   const viewButton = event.target.closest(".btn-view-image");
   if (viewButton) {
-    openModal(viewButton.dataset.image, viewButton.dataset.title || "Imagem do ve?culo");
+    openModal(viewButton.dataset.image, viewButton.dataset.title || "Imagem do veículo");
     return;
   }
 
