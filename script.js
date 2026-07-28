@@ -119,7 +119,14 @@ const DEFAULT_TESTIMONIALS = [
     search: "entrega honda biz 125 ex 2026 0 km centro novo ma abril 2026",
   },
 ];
-const DEFAULT_INSTAGRAM_PHOTO_LINKS = [];
+const DEFAULT_INSTAGRAM_PHOTO_LINKS = [
+  "https://www.instagram.com/p/DbMDwy7mDxR/?img_index=1",
+  "https://www.instagram.com/p/DbJrMfDGFvt/?img_index=1",
+  "https://www.instagram.com/p/DbJW8ONGDXh/?img_index=1",
+  "https://www.instagram.com/p/Daxo8kcFnEA/?img_index=1",
+  "https://www.instagram.com/p/DawD2JSGKOM/?img_index=1",
+  "https://www.instagram.com/p/DawBXvcmOdT/?img_index=1",
+];
 const DEFAULT_INSTAGRAM_VIDEO_LINKS = [];
 
 const statusMap = {
@@ -158,6 +165,48 @@ function normalizeText(value) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+function getVehicleCategoryLabel(category) {
+  return category === "novo" ? "Novo" : "Seminovo";
+}
+
+function resolveVehicleCategoryByYear(yearText, fallbackCategory = "usado") {
+  const yearMatches = (yearText || "").toString().match(/\b(19|20)\d{2}\b/g) || [];
+  if (!yearMatches.length) {
+    return fallbackCategory === "novo" ? "novo" : "usado";
+  }
+
+  const newestYear = Math.max(...yearMatches.map((item) => Number.parseInt(item, 10)));
+  return newestYear >= 2026 ? "novo" : "usado";
+}
+
+function syncVehicleCategory(card) {
+  if (!card) return;
+
+  const metaItems = Array.from(card.querySelectorAll(".card-meta span"));
+  const yearText = metaItems[0]?.textContent?.trim() || "";
+  const resolvedCategory = resolveVehicleCategoryByYear(yearText, card.dataset.category || "usado");
+  const categoryLabel = getVehicleCategoryLabel(resolvedCategory);
+  const badge = card.querySelector(".badge-dark");
+
+  card.dataset.category = resolvedCategory;
+
+  if (badge) {
+    badge.textContent = categoryLabel;
+  }
+
+  const lastMeta = metaItems[metaItems.length - 1];
+  if (lastMeta && /^(novo|seminovo|seminova)$/i.test(lastMeta.textContent.trim())) {
+    lastMeta.textContent = categoryLabel;
+  }
+
+  const title = card.querySelector(".card-content h3")?.textContent?.trim() || "";
+  const description = card.querySelector(".card-content p")?.textContent?.trim() || "";
+  const metaText = metaItems.map((item) => item.textContent.trim()).join(" ");
+  const existingSearch = card.dataset.search || "";
+
+  card.dataset.search = normalizeText(`${existingSearch} ${title} ${description} ${metaText} ${categoryLabel}`);
 }
 
 function getSearchAliases(card) {
@@ -492,7 +541,8 @@ function createCardThumbsMarkup(images, title) {
 }
 
 function createVehicleCardMarkup(item) {
-  const badgeText = item.category === "novo" ? "Novo" : "Seminovo";
+  const resolvedCategory = resolveVehicleCategoryByYear(item.meta1, item.category || "usado");
+  const badgeText = getVehicleCategoryLabel(resolvedCategory);
   const buttonText = item.type === "moto" ? "Quero essa no WhatsApp" : "Quero esse no WhatsApp";
   const images = normalizeImages(item);
   const mainImage = images[0] || item.image || "";
@@ -505,7 +555,7 @@ function createVehicleCardMarkup(item) {
   );
 
   return `
-    <article class="car-card reveal is-visible js-custom-vehicle" data-item-id="${item.itemId}" data-type="${item.type}" data-category="${item.category}" data-status="${item.status}" data-search="${item.search}" data-sold-note="${escapeHtml(item.soldNote || "")}">
+    <article class="car-card reveal is-visible js-custom-vehicle" data-item-id="${item.itemId}" data-type="${item.type}" data-category="${resolvedCategory}" data-status="${item.status}" data-search="${item.search}" data-sold-note="${escapeHtml(item.soldNote || "")}">
       <div class="card-media">
         <img src="${mainImage}" alt="${item.title}" class="zoomable-image">
         <span class="badge badge-dark">${badgeText}</span>
@@ -643,8 +693,46 @@ function getInstagramCode(url) {
 
 function createInstagramLinkCardMarkup(url, mediaType) {
   const code = getInstagramCode(url);
-  const label = mediaType === "video" ? "Vídeo no Instagram" : "Foto no Instagram";
-  const cta = mediaType === "video" ? "Abrir reel" : "Abrir post";
+  const photoVariants = [
+    {
+      label: "Clientes felizes de hoje",
+      vehicle: "Registro real publicado pela loja",
+      text: "Entrega real mostrando clientes atendidos, movimento da loja e confiança no dia a dia.",
+    },
+    {
+      label: "Mais uma entrega da loja",
+      vehicle: "Publicação real do Instagram",
+      text: "Mais um momento real de entrega para mostrar atendimento de verdade e cliente satisfeito.",
+    },
+    {
+      label: "Entrega registrada no Instagram",
+      vehicle: "Conteúdo publicado pela loja",
+      text: "Postagem da Jesus Veículos mostrando entrega, confiança e resultado no dia a dia.",
+    },
+  ];
+  const videoVariants = [
+    {
+      label: "Veja nossa entrega de hoje",
+      vehicle: "Entrega publicada pela loja",
+      text: "Vídeo real de entrega mostrando atendimento rápido, cliente feliz e veículo saindo da loja.",
+    },
+    {
+      label: "Mais uma entrega em vídeo",
+      vehicle: "Registro real da loja",
+      text: "Conteúdo em vídeo publicado pela loja para mostrar atendimento, entrega e confiança.",
+    },
+    {
+      label: "Entrega real da Jesus Veículos",
+      vehicle: "Vídeo publicado no Instagram",
+      text: "Registro em vídeo do dia a dia da loja com entregas reais e clientes atendidos.",
+    },
+  ];
+  const variants = mediaType === "video" ? videoVariants : photoVariants;
+  const variantIndex = code
+    .split("")
+    .reduce((total, character) => total + character.charCodeAt(0), 0) % variants.length;
+  const variant = variants[variantIndex];
+  const cta = mediaType === "video" ? "Ver entrega" : "Ver publicação";
 
   return `
     <article class="delivery-card delivery-card-link reveal is-visible js-testimonial-card" data-delivery-media-type="${mediaType}">
@@ -653,15 +741,15 @@ function createInstagramLinkCardMarkup(url, mediaType) {
       </div>
       <div class="delivery-content">
         <div class="delivery-topline">
-          <span class="delivery-kind">${mediaType === "video" ? "Vídeo" : "Foto"}</span>
+          <span class="delivery-kind">${mediaType === "video" ? "Vídeo" : "Instagram"}</span>
           <span class="delivery-location">Instagram @jesusveiculos_</span>
         </div>
         <div>
-          <h3>${label}</h3>
-          <span class="delivery-vehicle">${code || "Entrega da loja"}</span>
+          <h3>${variant.label}</h3>
+          <span class="delivery-vehicle">${variant.vehicle}</span>
         </div>
         <p class="delivery-text">
-          Conte?do publicado no Instagram oficial da Jesus Ve?culos, usado como prova social de entregas e atendimento real.
+          ${variant.text}
         </p>
         <div class="delivery-actions">
           <a class="btn btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${cta}</a>
@@ -700,7 +788,9 @@ function renderTestimonials() {
       deliveryVideoGrid.insertAdjacentHTML("beforeend", createTestimonialCardMarkup(item, "video"));
     }
 
-    if (deliveryPhotoGrid && normalizeTestimonialImages(item).length) {
+    if (!sanitizeYoutubeUrl(item.video || "") && !isValidVideoSource(item.video) && normalizeTestimonialImages(item).length) {
+      deliveryVideoGrid.insertAdjacentHTML("beforeend", createTestimonialCardMarkup(item, "photo"));
+    } else if (deliveryPhotoGrid && normalizeTestimonialImages(item).length) {
       deliveryPhotoGrid.insertAdjacentHTML("beforeend", createTestimonialCardMarkup(item, "photo"));
     }
   });
@@ -710,8 +800,7 @@ function renderTestimonials() {
   });
 
   DEFAULT_INSTAGRAM_PHOTO_LINKS.forEach((url) => {
-    if (!deliveryPhotoGrid) return;
-    deliveryPhotoGrid.insertAdjacentHTML("beforeend", createInstagramLinkCardMarkup(url, "photo"));
+    deliveryVideoGrid.insertAdjacentHTML("beforeend", createInstagramLinkCardMarkup(url, "photo"));
   });
 
   initRevealAnimations();
@@ -765,7 +854,7 @@ function applyEditableContent() {
     const mainImage = images[0] || data.image || "";
 
     card.dataset.type = data.type || card.dataset.type;
-    card.dataset.category = data.category || card.dataset.category;
+    card.dataset.category = resolveVehicleCategoryByYear(data.meta1, data.category || card.dataset.category || "usado");
     card.dataset.status = data.status || card.dataset.status;
     card.dataset.soldNote = data.soldNote || "";
 
@@ -812,9 +901,7 @@ function applyEditableContent() {
       whatsappButton.textContent = (data.type || card.dataset.type) === "moto" ? "Quero essa no WhatsApp" : "Quero esse no WhatsApp";
     }
 
-    if (badge) {
-      badge.textContent = (data.category || card.dataset.category) === "novo" ? "Novo" : "Seminovo";
-    }
+    syncVehicleCategory(card);
 
     updateCardSearch(card, data);
     syncCardImageState(card);
@@ -866,6 +953,8 @@ function applyDeletedItems() {
 
 function setupInventoryCards() {
   getCarCards().forEach((card) => {
+    syncVehicleCategory(card);
+
     const status = card.dataset.status || "disponivel";
     const cardMedia = card.querySelector(".card-media");
     const cardContent = card.querySelector(".card-content");
@@ -1741,6 +1830,7 @@ categoryButtons.forEach((button) => {
     button.classList.add("active");
 
     applyFilters();
+    scrollToInventoryResults();
   });
 });
 

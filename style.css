@@ -2660,9 +2660,11 @@ body::after {
 
 .hero {
   position: relative;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.04fr) minmax(420px, 0.96fr);
+  gap: 56px;
   padding: 92px 0 56px;
   min-height: calc(100vh - 112px);
+  align-items: start;
 }
 
 .hero::before {
@@ -2691,13 +2693,14 @@ body::after {
   position: relative;
   z-index: 1;
   animation: heroCopyIn 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  padding-top: 10px;
+  padding-top: 0;
+  max-width: 760px;
 }
 
 .hero-copy-box {
   position: relative;
-  max-width: 760px;
-  padding: 34px 36px;
+  max-width: 100%;
+  padding: 36px 38px;
   border-radius: 36px;
   border: 1px solid rgba(103, 232, 249, 0.16);
   background:
@@ -2745,12 +2748,12 @@ body::after {
 .hero h1 {
   position: relative;
   z-index: 1;
-  max-width: 680px;
-  font-size: clamp(3.7rem, 6vw, 5.8rem);
-  line-height: 0.9;
+  max-width: 100%;
+  font-size: clamp(3.3rem, 5.2vw, 5.2rem);
+  line-height: 0.92;
   letter-spacing: -0.04em;
   display: grid;
-  gap: 6px;
+  gap: 10px;
   margin: 0;
 }
 
@@ -2766,11 +2769,11 @@ body::after {
 }
 
 .hero-brand-mark {
-  display: inline-block;
+  display: block;
   font-weight: 800;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-top: 14px;
+  margin-top: 6px;
 }
 
 .hero-text {
@@ -2908,7 +2911,8 @@ body::after {
 
 .hero-visual {
   position: relative;
-  min-height: 640px;
+  min-height: 0;
+  padding-top: 0;
   animation: heroVisualIn 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2948,7 +2952,7 @@ body::after {
 }
 
 .hero-card-main {
-  min-height: 620px;
+  min-height: 0;
 }
 
 .hero-floating-badge {
@@ -4970,6 +4974,14 @@ body::after {
   .vehicle-2026-cta .btn {
     width: 100%;
   }
+}
+
+.delivery-split-single {
+  grid-template-columns: 1fr !important;
+}
+
+.delivery-split-single .delivery-column {
+  max-width: min(980px, 100%);
 }
 
 @media (max-width: 1024px) {
