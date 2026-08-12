@@ -5028,6 +5028,51 @@ body::after {
   }
 }
 
+/* Contatos sem caixas pesadas */
+.contact-details {
+  gap: 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-detail-card {
+  padding: 18px 20px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.contact-detail-card + .contact-detail-card {
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.contact-card-head strong {
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact-detail-card p {
+  margin: 7px 0 0;
+  color: #f2f5f8;
+  font-weight: 700;
+}
+
+.contact-detail-card p:first-of-type,
+.contact-detail-card p:nth-of-type(2) {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .contact-detail-card + .contact-detail-card {
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-left: 0 !important;
+  }
+}
+
 /* Footer override: red commercial version */
 .footer {
   border: 1px solid rgba(255, 92, 92, 0.34) !important;
@@ -5075,6 +5120,51 @@ body::after {
 
 .developer-credit a {
   color: #ffd4d4 !important;
+}
+
+/* Rodapé compacto e alinhado */
+.footer {
+  align-items: center;
+}
+
+.footer-copy {
+  gap: 8px;
+}
+
+.footer-title {
+  max-width: 440px;
+}
+
+.footer-text {
+  max-width: 420px;
+  line-height: 1.55;
+}
+
+.footer .footer-cta {
+  min-height: 48px;
+  background: #25d366 !important;
+  color: #ffffff !important;
+}
+
+.footer-rights {
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .footer,
+  .footer-copy,
+  .footer-actions {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+
+  .developer-credit {
+    text-align: center;
+  }
 }
 
 /* Acabamento da vitrine */
