@@ -5076,3 +5076,287 @@ body::after {
 .developer-credit a {
   color: #ffd4d4 !important;
 }
+
+/* Acabamento da vitrine */
+.hero {
+  min-height: 640px;
+  align-items: center;
+}
+
+.hero-copy-box {
+  max-width: 700px;
+}
+
+.hero-kicker,
+.section-tag,
+.inventory-group-tag {
+  letter-spacing: 0.12em;
+}
+
+.hero-text {
+  max-width: 580px;
+  font-size: 1.04rem;
+}
+
+.hero-floating-badge {
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+}
+
+.quick-contact-band,
+.search-card,
+.contact-copy,
+.map-card {
+  border-color: rgba(214, 162, 61, 0.2);
+}
+
+.quick-contact-card,
+.car-card,
+.featured-panel article,
+.advantage-grid article,
+.contact-detail-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(160deg, rgba(31, 34, 39, 0.96), rgba(15, 17, 20, 0.96));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+.inventory-group {
+  margin-top: 54px;
+}
+
+.inventory-group-heading {
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.inventory-group-heading h3 {
+  letter-spacing: 0.03em;
+}
+
+.cards-grid {
+  gap: 28px;
+}
+
+.car-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.card-media {
+  height: 360px;
+  background: #090a0c;
+}
+
+.card-media img {
+  object-fit: cover;
+}
+
+.card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.card-content p {
+  min-height: 54px;
+}
+
+.card-actions {
+  margin-top: auto;
+}
+
+/* Galeria: cada foto aparece separadamente, sem miniaturas dentro de um cartão. */
+#cars-no-price-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#cars-no-price-grid .car-card,
+#cars-no-price-grid .card-thumbs {
+  display: contents;
+}
+
+#cars-no-price-grid .card-media,
+#cars-no-price-grid .card-content {
+  display: none;
+}
+
+.vehicle-photo-item {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  background: #090a0c;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+#cars-no-price-grid .vehicle-photo-item {
+  display: grid;
+}
+
+#cars-no-price-grid .card-thumb {
+  width: 100%;
+  height: 360px;
+  border: 0;
+  border-radius: 0;
+}
+
+#cars-no-price-grid .card-thumb img,
+.price-photo img {
+  object-fit: contain;
+  background: #090a0c;
+}
+
+/* Cartões individuais para todas as fotos do estoque. */
+#cars-no-price-grid .car-card {
+  display: flex;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+
+#cars-no-price-grid .card-media {
+  display: block;
+}
+
+#cars-no-price-grid .card-content {
+  display: flex;
+}
+
+.price-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.vehicle-info-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(31, 34, 39, 0.96), rgba(15, 17, 20, 0.96));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.price-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 360px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #090a0c;
+  cursor: zoom-in;
+}
+
+.price-photo img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.price-photo:hover img {
+  transform: scale(1.04);
+}
+
+.vehicle-available {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vehicle-info-content {
+  padding: 24px;
+}
+
+.vehicle-info-content h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.vehicle-info-content p {
+  min-height: 54px;
+  margin: 16px 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.vehicle-photo-whatsapp {
+  display: block;
+  margin: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--whatsapp);
+  color: #062b16;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.card-meta span {
+  color: #dedfe2;
+}
+
+.badge-dark {
+  background: rgba(11, 13, 16, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.featured-banner {
+  min-height: 390px;
+}
+
+.featured-banner img {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .inventory-group {
+    margin-top: 42px;
+  }
+
+  .card-media {
+    height: 310px;
+  }
+
+  #cars-no-price-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #cars-no-price-grid .card-thumb {
+    height: 320px;
+  }
+
+  .price-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .price-photo {
+    height: 320px;
+  }
+
+  .vehicle-info-content {
+    padding: 20px;
+  }
+
+  .card-content p {
+    min-height: 0;
+  }
+
+}
