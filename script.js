@@ -106,7 +106,7 @@ const DEFAULT_TESTIMONIALS = [
     location: "Centro Novo - MA | Abril 2026",
     text: "Encerrando a semana com mais uma entrega na Jesus Veículos, mostrando atendimento real, cliente satisfeito e veículo pronto para rodar.",
     images: [
-      "assets/entregas/Encerrando a sexta-feira com chave de ouro na Jesus Veiculos! ðŸ¤©Honda-Biz 125 EX 2026 0 kmðŸš€Sr. .jpg",
+      "assets/entregas/Encerrando a sexta-feira com chave de ouro na Jesus Veiculos! 🤩Honda-Biz 125 EX 2026 0 km🚀Sr. .jpg",
     ],
     video: "assets/entregas/WhatsApp Video 2026-04-22 at 14.40.29.mp4",
     search: "entrega honda biz 125 ex 2026 0 km centro novo ma abril 2026",
@@ -2293,7 +2293,7 @@ document.querySelectorAll("img").forEach((image, index) => {
 const pricePhotoGrid = document.querySelector("#cars-extra-grid");
 const priceVehiclePhotos = [
   "com preço.jpeg", "com preço2.jpeg", "com preço3.jpeg", "com preço 4.jpeg", "com preço 5.jpeg",
-  "WhatsApp Image 2026-04-20 at 14.10.54.jpeg", "WhatsApp Image 2026-04-20 at 14.10.54 (2).jpeg",
+  "WhatsApp Image 2026-04-20 at 14.10.54 (2).jpeg",
   "WhatsApp Image 2026-04-20 at 14.10.55.jpeg", "WhatsApp Image 2026-04-20 at 14.10.55 (1).jpeg", "WhatsApp Image 2026-04-20 at 14.10.55 (2).jpeg", "WhatsApp Image 2026-04-20 at 14.10.55 (4).jpeg",
   "WhatsApp Image 2026-04-20 at 14.10.56.jpeg", "WhatsApp Image 2026-04-20 at 14.10.56 (1).jpeg", "WhatsApp Image 2026-04-20 at 14.10.56 (2).jpeg"
 ];
