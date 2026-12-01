@@ -5642,3 +5642,28 @@ body::after {
   width: auto;
   min-height: 0;
 }
+
+/* Arte inteira das ofertas (sem cortar) */
+.offer-card .card-media,
+#offers-grid .offer-card .card-media {
+  height: auto;
+  min-height: 0;
+}
+
+.offer-card .card-media img,
+#offers-grid .offer-card .card-media img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  object-position: center;
+}
+
+.car-card.offer-card:hover .card-media img {
+  transform: none;
+}
+
+.offer-card .card-media .badge {
+  display: none;
+}
