@@ -5667,3 +5667,29 @@ body::after {
 .offer-card .card-media .badge {
   display: none;
 }
+
+/* Topo: arte inteira na foto que fica passando */
+.hero-card-main .animated-photo-frame {
+  height: auto;
+  min-height: 0;
+}
+
+.hero-card-main img.js-hero-image {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero-card-main .hero-floating-badge {
+  position: static;
+  align-self: center;
+  margin: 12px 12px 0;
+  text-align: center;
+}
