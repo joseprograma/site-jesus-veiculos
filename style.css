@@ -5450,3 +5450,24 @@ body::after {
   }
 
 }
+
+/* Cards de oferta com arte vertical (dezembro 2026) */
+.offer-card .card-media {
+  height: auto;
+}
+
+.offer-card .card-media::after {
+  display: none;
+}
+
+.offer-card .card-media img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.featured-banner .featured-zoom {
+  object-position: center 40%;
+}

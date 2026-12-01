@@ -55,7 +55,7 @@ const adminFeaturedPathButtons = document.querySelectorAll("[data-featured-path-
 const adminCancelEditButton = document.querySelector("#admin-cancel-edit-btn");
 const adminCreateHeading = document.querySelector("#admin-create-heading");
 const adminEditState = document.querySelector("#admin-edit-state");
-const carsExtraGrid = document.querySelector("#cars-extra-grid");
+const carsExtraGrid = document.querySelector("#offers-grid");
 const motosGrid = document.querySelector("#motos-grid");
 const deliveryVideoGrid = document.querySelector("#delivery-video-grid");
 const deliveryPhotoGrid = document.querySelector("#delivery-photo-grid");
@@ -579,7 +579,7 @@ function renderCustomVehicles() {
   customVehicles.forEach((item) => {
     if (deletedItems.includes(item.itemId)) return;
 
-    const targetGrid = item.type === "moto" ? motosGrid : carsExtraGrid;
+    const targetGrid = (item.type === "moto" && motosGrid) || carsExtraGrid;
     if (!targetGrid) return;
 
     targetGrid.insertAdjacentHTML("afterbegin", createVehicleCardMarkup(item));
@@ -2289,21 +2289,6 @@ document.querySelectorAll("img").forEach((image, index) => {
 
   image.decoding = "async";
 });
-
-const pricePhotoGrid = document.querySelector("#cars-extra-grid");
-const priceVehiclePhotos = [
-  "com preço.jpeg", "com preço2.jpeg", "com preço3.jpeg", "com preço 4.jpeg", "com preço 5.jpeg",
-  "WhatsApp Image 2026-04-20 at 14.10.54 (2).jpeg",
-  "WhatsApp Image 2026-04-20 at 14.10.55.jpeg", "WhatsApp Image 2026-04-20 at 14.10.55 (1).jpeg", "WhatsApp Image 2026-04-20 at 14.10.55 (2).jpeg", "WhatsApp Image 2026-04-20 at 14.10.55 (4).jpeg",
-  "WhatsApp Image 2026-04-20 at 14.10.56.jpeg", "WhatsApp Image 2026-04-20 at 14.10.56 (1).jpeg", "WhatsApp Image 2026-04-20 at 14.10.56 (2).jpeg"
-];
-
-if (pricePhotoGrid) {
-  pricePhotoGrid.insertAdjacentHTML("beforeend", priceVehiclePhotos.map((file, index) => {
-    const image = `assets/vieculos com preço/${file}`;
-    return `<article class="car-card reveal is-visible" data-type="carro" data-category="usado" data-status="disponivel" data-search="veiculo seminovo disponivel"><div class="card-media"><img class="zoomable-image" src="${image}" alt="Veículo disponível - foto ${index + 1}"><span class="badge badge-dark">Seminovo</span></div><div class="card-content"><h3>Veículo disponível</h3><p>Consulte modelo, ano, valor e condições diretamente com nossa equipe.</p><div class="card-meta"><span>Fotos reais</span><span>Disponível</span></div><div class="card-actions"><button class="btn btn-secondary btn-view-image" type="button" data-image="${image}" data-title="Veículo disponível">Ampliar foto</button><a class="btn btn-whatsapp" href="https://wa.me/5598984807966?text=Olá!%20Vi%20a%20foto%20de%20um%20veículo%20no%20site%20e%20quero%20saber%20mais." target="_blank" rel="noreferrer">Clique aqui para saber mais informações</a></div></div></article>`;
-  }).join(""));
-}
 
 const noPriceGrid = document.querySelector("#cars-no-price-grid");
 if (noPriceGrid) {
